@@ -1,129 +1,187 @@
-# Question-Answering-System-using-RAG
+ Document Question Answering System using RAG
 
-By [<b>Hema Kalyan Murapaka</b>](https://hemakalyan.netlify.app)
+ Overview
 
-Connect with me on social media and explore my work:
+This project is an AI-powered **Document Question Answering System** built using **Retrieval-Augmented Generation (RAG)**. It allows users to upload documents (PDFs) and ask questions based on the uploaded content. The system retrieves relevant information from the documents and generates accurate answers using Large Language Models (LLMs).
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/hemakalyan)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat-square&logo=github)](https://github.com/KalyanM45)
-[![Medium](https://img.shields.io/badge/Medium-Follow-03a57a?style=flat-square&logo=medium)](https://medium.com/@kalyan45)
-[![Twitter](https://img.shields.io/twitter/follow/KalyanM45?style=social)](https://x.com/mhemakalyan)
-[![Sponsor Hema Kalyan Murapaka](https://img.shields.io/badge/Sponsor-Hema_Kalyan-28a745?style=flat-square&logo=github-sponsors)](https://github.com/sponsors/KalyanM45)
+The project combines document processing, vector search, embeddings, and LLM-based generation to provide context-aware responses.
 
-**Special Thanks to GitHub Sponsors**
+---
 
-## About The Project
+ How It Works (RAG Pipeline)
 
+1. **Document Upload**
 
-The Document Question Answering System is a sophisticated tool designed to streamline information retrieval from vast document collections. Built on a foundation of advanced natural language processing techniques, the system features a user-friendly interface powered by Streamlit. Leveraging the LangChain framework and Google Generative AI, it ingests documents, converts them into vector embeddings, and employs the Retrieval augmentation generation(RAG) architecture for accurate question answering. Users can input queries through the intuitive interface, with the system retrieving precise answers based on the document context. With its efficiency, accuracy, and scalability, the system finds applications in research, knowledge management, education, and customer support, representing a significant advancement in information access technology.
+   * Users upload PDF documents through the Streamlit interface.
+   * The system loads and extracts text from the documents.
 
-## Library Requirements
+2. **Text Processing**
 
- - faiss-cpu
- - langchain-groq
- - PyPDF2
- - langchain_google_genai
- - langchain
- - streamlit
- - python-dotenv
+   * Documents are divided into smaller chunks using Recursive Character Text Splitter.
+   * Chunking improves retrieval accuracy by creating meaningful text segments.
 
-## Getting Started
+3. **Text Embeddings**
 
-This will help you understand how you may give instructions on setting up your project locally.
-To get a local copy up and running follow these simple example steps.
+   * Text chunks are converted into numerical vectors using Hugging Face embedding models.
+   * These embeddings capture the semantic meaning of the document content.
 
-## Installation Steps
+4. **Vector Storage**
 
-### Option 1: Installation from GitHub
+   * FAISS (Facebook AI Similarity Search) is used to store and search document embeddings.
+   * When a user asks a question, FAISS retrieves the most relevant document chunks.
 
-Follow these steps to install and set up the project directly from the GitHub repository:
+5. **LLM Response Generation**
 
-1. **Clone the Repository**
-   - Open your terminal or command prompt.
-   - Navigate to the directory where you want to install the project.
-   - Run the following command to clone the GitHub repository:
-     ```
-     git clone https://github.com/KalyanMurapaka45/Question-Answering-System-using-RAG.git
-     ```
+   * The retrieved context is passed to a Large Language Model.
+   * Groq API is used to access fast inference with open-source LLM models.
+   * The LLM generates a final answer based on the retrieved information.
 
-2. **Create a Virtual Environment** (Optional but recommended)
-   - It's a good practice to create a virtual environment to manage project dependencies. Run the following command:
-     ```
-     conda create -p <Environment_Name> python==<python version> -y
-     ```
+---
 
-3. **Activate the Virtual Environment** (Optional)
-   - Activate the virtual environment based on your operating system:
-       ```
-       conda activate <Environment_Name>/
-       ```
+ Technologies Used
 
-4. **Install Dependencies**
-   - Navigate to the project directory:
-     ```
-     cd [project_directory]
-     ```
-   - Run the following command to install project dependencies:
-     ```
-     pip install -r requirements.txt
-     ```
+### Frontend
 
-5. **Run the Project**
-   - Start the project by running the appropriate command.
-     ```
-     streamlit run app.py
-     ```
+* Streamlit
 
-6. **Access the Project**
-   - Open a web browser or the appropriate client to access the project.
+### Backend / AI Framework
 
+* Python
+* LangChain
 
-## API Key Setup
+### Large Language Models
 
-To use this project, you need an API key from Google Gemini Large Language Model and Groq. Follow these steps to obtain and set up your API key:
+* Groq API
+* Llama 3.1 model for response generation
 
-1. **Get API Key:**
-   - Visit the Provided Links [Groq API](https://console.groq.com/keys) and [Google API](https://aistudio.google.com/app/apikey).
-   - Follow the instructions to create an account and obtain your API key.
+### Embedding Model
 
-2. **Set Up API Key:**
-   - Create a file named `.env` in the project root.
-   - Add your API key to the `.env` file:
-     ```dotenv
-     API_KEY=your_api_key_here
-     ```
+* Hugging Face Sentence Transformer models
 
-   **Note:** Keep your API key confidential. Do not share it publicly or expose it in your code.<br>
+### Vector Database
 
+* FAISS
 
-## Contributing
+### Document Processing
 
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+* PyPDF
+* LangChain Document Loaders
 
-• **Report bugs**: If you encounter any bugs, please let us know. Open up an issue and let us know the problem.
+### Environment Management
 
-• **Contribute code**: If you are a developer and want to contribute, follow the instructions below to get started!
+* python-dotenv
 
-1. Fork the Project
-2. Create your Feature Branch
-3. Commit your Changes
-4. Push to the Branch
-5. Open a Pull Request
+---
 
-• **Suggestions**: If you don't want to code but have some awesome ideas, open up an issue explaining some updates or improvements you would like to see!
+## AI Model Approach
 
-#### Don't forget to give the project a star! Thanks again!
+The project uses a combination of:
 
-## License
+* **Hugging Face open-source embedding models**
 
-This project is licensed under the [Open Source Initiative (OSI)](https://opensource.org/) approved GNU General Public License v3.0 License - see the [LICENSE.txt](LICENSE.txt) file for details.<br>
+  * Used for converting document text into semantic vectors.
 
+* **Groq-hosted LLM**
 
-## Contact Details
+  * Used for generating natural language answers from retrieved document context.
+  * Provides faster inference compared to traditional API-based LLM execution.
 
-Hema Kalyan Murapaka - [kalyanmurapaka274@gmail.com](kalyanmurapaka274@gmail.com)<br>
+The combination of embeddings + vector retrieval + LLM generation creates a complete RAG pipeline.
 
+---
 
-## Acknowledgements
+## Features
 
-We'd like to extend our gratitude to all individuals and organizations who have played a role in the development and success of this project. Your support, whether through contributions, inspiration, or encouragement, has been invaluable. Thank you for being a part of our journey.
+* Upload PDF documents
+* Extract and process document content
+* Generate semantic embeddings
+* Perform similarity search using FAISS
+* Ask questions related to uploaded documents
+* Generate context-aware AI responses
+* Secure API key handling using environment variables
+
+---
+
+## Project Workflow
+
+```
+PDF Document
+      |
+      ↓
+Text Extraction
+      |
+      ↓
+Text Chunking
+      |
+      ↓
+Hugging Face Embeddings
+      |
+      ↓
+FAISS Vector Database
+      |
+      ↓
+User Question
+      |
+      ↓
+Similarity Search
+      |
+      ↓
+Groq LLM (Llama 3.1)
+      |
+      ↓
+Generated Answer
+```
+
+---
+
+## Installation and Setup
+
+### Clone Repository
+
+```bash
+git clone <https://github.com/xxxxxxxxxx.git>
+cd DocumentQA
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Environment Variables
+
+Create a `.env` file:
+
+```
+GROQ_API_KEY=your_groq_api_key
+```
+
+### Run Application
+
+```bash
+streamlit run app.py
+```
+
+---
+
+## Deployment
+
+The application is deployed using **Streamlit Cloud**.
+
+Deployment steps:
+
+1. Push project code to GitHub.
+2. Connect GitHub repository with Streamlit Cloud.
+3. Add API keys securely using Streamlit Secrets.
+4. Streamlit automatically installs dependencies and hosts the application.
+
+---
+
+## Future Enhancements
+
+* Support multiple document formats (DOCX, PPT, TXT)
+* Add conversation memory
+* Improve retrieval using advanced vector databases
+* Add user authentication
+* Implement document summarization
